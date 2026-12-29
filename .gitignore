@@ -1,0 +1,36 @@
+# Build results and locally installed tools
+bin/
+obj/
+.cli/
+tools/
+out/
+.test/
+node_modules/
+artifacts/
+*.zip
+*.nupkg
+*.exe
+*.dll
+*.pdb
+*_wpftmp.csproj
+
+# Local settings, caches and unfinished downloads
+Data/
+Downloads/
+WebView/
+*.WebView2/
+.streamdock-*
+*.part
+*.ytdl
+*.tmp
+*.log
+.vs/
+.idea/
+*.user
+*.suo
+.env
+.env.*
+*.pfx
+*.key
+*.pem
+cookies*.txt

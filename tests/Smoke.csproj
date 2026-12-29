@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="ui/**"/>
+    <Compile Include="../Engine.cs" />
+    <Compile Include="../MediaTools.cs" />
+    <Compile Include="../Transcoder.cs" />
+    <Compile Include="../StreamManifest.cs" />
+    <Content Include="../tools/yt-dlp.exe" Link="tools/yt-dlp.exe" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>
