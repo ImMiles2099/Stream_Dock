@@ -1,6 +1,6 @@
 # StreamDock
 
-Приложение для Windows x64 с русским интерфейсом. Сохраняет видео и аудио по ссылке, показывает доступные варианты качества и позволяет выбрать звуковую дорожку. Работает с прямыми файлами, HLS и DASH.
+Приложение для Windows x64. Сохраняет видео и аудио по ссылке, показывает доступные варианты качества и позволяет выбрать звуковую дорожку. Работает с прямыми файлами, HLS и DASH.
 
 ![Выбор MP3 для локального тестового видео в StreamDock](docs/streamdock.png)
 
@@ -30,48 +30,4 @@
 
 [Плеер, озвучка и скорость](docs/usage.md) · [Как устроен StreamDock](StreamDock-Guide.md) · [Компоненты и лицензии](THIRD-PARTY.md)
 
-## Сборка из исходников
 
-Подготовьте Windows x64, PowerShell 7, .NET SDK 8 или 9 с поддержкой WPF, Node.js 20+ с npm и `curl.exe`. Команды выполняются из корня проекта.
-
-```powershell
-pwsh -File .\build.ps1
-pwsh -File .\build-portable.ps1 -ForGitHub -ArchiveName StreamDock-v1.0.0-win-x64.zip
-```
-
-Первая команда скачивает и проверяет закреплённый yt-dlp, устанавливает playwright-core из `edge/package-lock.json` и создаёт обычное приложение в `out`. Для его запуска требуется .NET Desktop Runtime 8. Для конвертации положите FFmpeg и FFprobe в `out\tools` или добавьте их каталог в `PATH`. Обычная версия хранит настройки в `%LOCALAPPDATA%\StreamDock`.
-
-Вторая команда создаёт переносной ZIP для GitHub. Скрипт проверяет контрольную сумму Node.js и сверяет каждый упакованный файл. Если архив уже существует, укажите другое имя.
-
-Для **локального полного комплекта** нужна статическая сборка FFmpeg от Gyan с `LICENSE` и `README.txt` над папкой `bin`. Скрипт ищет подходящую сборку в `PATH`. Можно явно передать `-FFmpegBin` с путём к `bin`.
-
-```powershell
-pwsh -File .\build-portable.ps1 -ArchiveName StreamDock-Portable-v1.0.0-win-x64.zip
-```
-
-При повторной сборке со своими кэшами можно использовать `build.ps1 -UseExistingNodeModules` для уже установленного playwright-core и `build-portable.ps1 -NuGetSource` для локального каталога пакетов. Для нового клона используйте команды выше без этих параметров.
-
-## Проверки
-
-Понадобятся FFmpeg и FFprobe в `PATH`. Запускайте из корня после `build.ps1`. Тесты создают короткое видео и используют только локальный HTTP-сервер.
-
-```powershell
-dotnet run --project tests/Smoke.csproj
-dotnet run --project tests/Smoke.csproj -- --convert
-dotnet run --project tests/ui/Preview.csproj
-dotnet run --project tests/ui/Preview.csproj -- formats
-```
-
-Smoke проверяет установку компонентов на локальных данных, MP4, MP3, HLS, DASH, выбор озвучки, докачку, лимит скорости и отмену. Вариант `--slow` добавляет ответ через 40 секунд. Вариант `--convert` проверяет 12 форматов и сохранность исходного файла. Сценарий `formats` выбирает MP3 в главном окне и проверяет результат из очереди.
-
-Для плеера после Smoke используйте `dotnet run --project tests/ui/Preview.csproj -- local`. Вместо `local` можно задать `lazy`, `retry`, `tracks` или `noise`. Для отдельного Edge допишите `edge` после имени сценария.
-
-Проверяйте **полный** ZIP только в новой тестовой папке. Тест меняет настройки и загружает файлы внутри распакованной копии.
-
-```powershell
-Expand-Archive .\StreamDock-Portable-v1.0.0-win-x64.zip -DestinationPath .test\portable-check
-pwsh -File .\tests\portable.ps1 -Root .test\portable-check
-```
-"# Stream_Dock" 
-"# Stream_Dock" 
-"# Stream_Dock" 
